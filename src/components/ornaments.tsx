@@ -226,8 +226,10 @@ export const Icon = {
       <path d="M12 58V30c0-11 9-20 20-22 11 2 20 11 20 22v28" />
       <path d="M19 58V31c0-7 6-13 13-15 7 2 13 8 13 15v27" />
       <path d="M32 4v4M30 6h4" />
-      <path d="M32 26l3 4-3 4-3-4z" />
+      <path d="M32 26l3 4-3 4-3-4z" fill="currentColor" fillOpacity=".12" />
       <path d="M8 58h48" />
+      <path className="twinkle" d="M50 10v6M47 13h6" strokeWidth={1.2} />
+      <path className="twinkle" style={{ animationDelay: '1.4s' }} d="M13 16v4M11 18h4" strokeWidth={1.1} />
     </svg>
   ),
   Rings: ({ className }: IconProps) => (
@@ -243,10 +245,12 @@ export const Icon = {
       <path className="steam" d="M26 6c-2 2-2 4 0 6s2 4 0 6" />
       <path className="steam" style={{ animationDelay: '.6s' }} d="M33 4c-2 2-2 4 0 6s2 4 0 6" />
       <path className="steam" style={{ animationDelay: '1.2s' }} d="M40 6c-2 2-2 4 0 6s2 4 0 6" />
-      <circle cx="32" cy="25" r="2.5" />
-      <path d="M12 46c0-11 9-19 20-19s20 8 20 19" />
+      <g className="cloche-lid">
+        <circle cx="32" cy="25" r="2.5" />
+        <path d="M12 46c0-11 9-19 20-19s20 8 20 19" />
+        <path d="M20 40c1-4 4-7 7-8" opacity=".6" />
+      </g>
       <path d="M6 46h52M10 50h44" />
-      <path d="M20 40c1-4 4-7 7-8" opacity=".6" />
     </svg>
   ),
   Calendar: ({ className }: IconProps) => (

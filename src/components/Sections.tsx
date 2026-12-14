@@ -23,7 +23,7 @@ function Section({ children, className = '', id }: { children: ReactNode; classN
 
 function Title({ children }: { children: ReactNode }) {
   return (
-    <Reveal>
+    <Reveal className="relative z-10">
       <h2 className="text-[2.45rem] font-normal leading-tight text-forest">{children}</h2>
       <BowDivider className="mt-3" />
     </Reveal>
@@ -299,32 +299,81 @@ export function SaveTheDate() {
 }
 
 /* 5. ORDER OF THE EVENING */
+function useInView<T extends HTMLElement>(threshold = 0.3) {
+  const ref = useRef<T>(null)
+  const [inView, setInView] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setInView(true)
+          io.disconnect()
+        }
+      },
+      { threshold },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [threshold])
+  return [ref, inView] as const
+}
+
+function Milestone({ time, title, sub, icon, delay }: { time: string; title: string; sub: string; icon: ReactNode; delay: number }) {
+  const [ref, inView] = useInView<HTMLDivElement>(0.45)
+  const ease = 'cubic-bezier(0.22, 1, 0.36, 1)'
+  const anim = (d: number, from: string) => ({
+    transition: `opacity 1s ${ease} ${delay + d}ms, transform 1.1s ${ease} ${delay + d}ms`,
+    opacity: inView ? 1 : 0,
+    transform: inView ? 'none' : from,
+  })
+  return (
+    <div ref={ref} className={`relative grid grid-cols-[1fr_1.75rem_4.75rem] items-center py-8 ${inView ? 'in' : ''}`} style={{ '--d': `${delay + 500}ms` } as React.CSSProperties}>
+      <div className="pr-3">
+        <p className={`${time.length > 10 ? 'text-[1.35rem]' : 'text-[1.9rem]'} font-medium leading-tight text-forest`} style={anim(0, 'translateX(-22px)')}>
+          {time}
+        </p>
+        <p className="mt-1 text-[1.3rem] leading-snug text-forest/90" style={anim(140, 'translateX(-22px)')}>
+          {title}
+        </p>
+        <p className="mt-1 text-[0.92rem] text-sage" style={anim(280, 'translateX(-22px)')}>
+          {sub}
+        </p>
+      </div>
+      <span className="relative -left-[0.95rem] flex items-center justify-center" style={anim(200, 'scale(0)')}>
+        {inView && <span className="pearl-ripple absolute h-4 w-4 rounded-full border border-sage/50" aria-hidden />}
+        <Pearl size={16} glow />
+      </span>
+      <span className="relative flex justify-end text-forest" style={anim(350, 'translateY(10px)')}>
+        <span className="absolute right-1 top-1/2 h-16 w-16 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.9),transparent_70%)]" aria-hidden />
+        <span className="float-soft relative">{icon}</span>
+      </span>
+    </div>
+  )
+}
+
 export function Timeline() {
+  const [lineRef, lineIn] = useInView<HTMLDivElement>(0.2)
   const items = [
-    { time: '8:00 PM', title: 'Nikah Ceremony', sub: '28 January 2027 · Super Farm', icon: <Icon.Arch className="h-16 w-16" /> },
-    { time: 'After Nikah Ceremony', title: 'Dinner', sub: '28 January 2027 · Super Farm', icon: <Icon.Cloche className="h-16 w-16" /> },
+    { time: '8:00 PM', title: 'Nikah Ceremony', sub: '28 January 2027 · Super Farm', icon: <Icon.Arch className="draw-icon h-16 w-16" /> },
+    { time: 'After Nikah Ceremony', title: 'Dinner', sub: '28 January 2027 · Super Farm', icon: <Icon.Cloche className="draw-icon h-16 w-16" /> },
   ]
   return (
     <Section className="pb-32">
-      <EmbossBranch className="pointer-events-none absolute -left-8 -top-4 w-36 rotate-[95deg]" flower={false} />
-      <EmbossBranch className="pointer-events-none absolute -right-8 -top-4 w-36 -scale-x-100 rotate-[-95deg]" flower={false} />
+      <EmbossBranch className="pointer-events-none absolute -left-16 -top-14 w-32 rotate-[100deg] opacity-80" flower={false} />
+      <EmbossBranch className="pointer-events-none absolute -right-16 -top-14 w-32 -scale-x-100 rotate-[-100deg] opacity-80" flower={false} />
       <Floral corner="br" size={170} className="-bottom-6 -right-8" depth={0.04} />
       <Title>Order of the evening</Title>
 
-      <div className="relative mt-12 text-left">
-        <span className="absolute bottom-0 left-[calc(100%-6.5rem)] top-0 w-px bg-gradient-to-b from-transparent via-sage/45 to-transparent" aria-hidden />
+      <div ref={lineRef} className="relative mt-12 text-left">
+        <span
+          className="absolute bottom-0 left-[calc(100%-6.5rem)] top-0 w-px origin-top bg-gradient-to-b from-transparent via-sage/45 to-transparent"
+          style={{ transition: 'transform 1.8s cubic-bezier(0.22, 1, 0.36, 1)', transform: lineIn ? 'scaleY(1)' : 'scaleY(0)' }}
+          aria-hidden
+        />
         {items.map((it, i) => (
-          <Reveal key={it.title} delay={i * 140} className="relative grid grid-cols-[1fr_1.75rem_4.75rem] items-center gap-0 py-8">
-            <div className="pr-3">
-              <p className={`${it.time.length > 10 ? 'text-[1.35rem]' : 'text-[1.9rem]'} font-medium leading-tight text-forest`}>{it.time}</p>
-              <p className="mt-1 text-[1.3rem] leading-snug text-forest/90">{it.title}</p>
-              <p className="mt-1 text-[0.92rem] text-sage">{it.sub}</p>
-            </div>
-            <span className="relative -left-[0.95rem] flex justify-center">
-              <Pearl size={16} glow />
-            </span>
-            <span className="flex justify-end text-forest">{it.icon}</span>
-          </Reveal>
+          <Milestone key={it.title} {...it} delay={i * 250} />
         ))}
       </div>
     </Section>

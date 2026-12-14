@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { EmbossBranch, EmbossPeonyRelief, Floral, Icon, LeafPearlDivider, Pearl } from './ornaments'
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
+const SOFT = 'cubic-bezier(0.65, 0, 0.35, 1)'
+/* Staged reveal timeline (ms) */
+const T = { seal: 0, ribbon: 650, flap: 1600, flapDur: 1400, card: 2800, fade: 4700, done: 5500 }
 
 function Lace({ side }: { side: 'left' | 'right' }) {
   return (
@@ -74,7 +77,7 @@ function WaxSeal() {
 function RibbonHalf({ side, open }: { side: 'left' | 'right'; open: boolean }) {
   const isLeft = side === 'left'
   const style: CSSProperties = {
-    transition: `transform 750ms ${EASE} 150ms, opacity 650ms ease-out 250ms`,
+    transition: `transform 1300ms ${EASE} ${T.ribbon}ms, opacity 1000ms ease-out ${T.ribbon + 400}ms`,
     transform: open ? `translateX(${isLeft ? '-55%' : '55%'}) rotate(${isLeft ? -4 : 4}deg)` : 'none',
     opacity: open ? 0 : 1,
   }
@@ -132,6 +135,7 @@ function RibbonHalf({ side, open }: { side: 'left' | 'right'; open: boolean }) {
 }
 
 const FOLD_BG = 'linear-gradient(160deg, #faf7f0 0%, #f2ece1 60%, #ebe4d7 100%)'
+const FLAP_CLIP = 'polygon(0 0, 100% 0, 50% 62%)'
 
 export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDone: () => void }) {
   const [open, setOpen] = useState(false)
@@ -139,8 +143,8 @@ export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDon
 
   useEffect(() => {
     if (!open) return
-    const t1 = setTimeout(() => setFade(true), 800)
-    const t2 = setTimeout(onDone, 1400)
+    const t1 = setTimeout(() => setFade(true), T.fade)
+    const t2 = setTimeout(onDone, T.done)
     return () => {
       clearTimeout(t1)
       clearTimeout(t2)
@@ -156,7 +160,7 @@ export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDon
   return (
     <div
       className="fixed inset-0 z-50 flex justify-center"
-      style={{ transition: `opacity 600ms ${EASE}`, opacity: fade ? 0 : 1, pointerEvents: fade ? 'none' : 'auto' }}
+      style={{ transition: `opacity 800ms ${SOFT}`, opacity: fade ? 0 : 1, pointerEvents: fade ? 'none' : 'auto' }}
     >
       <div className="paper relative flex h-full w-full max-w-[430px] flex-col items-center justify-between overflow-hidden px-6 py-[max(2rem,5vh)] shadow-[0_0_60px_rgba(80,66,44,0.18)]">
         <Lace side="left" />
@@ -166,7 +170,7 @@ export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDon
 
         <p
           className="relative z-10 text-center text-[1.35rem] leading-snug text-forest/90"
-          style={{ transition: `opacity 500ms ease-out, transform 600ms ${EASE}`, opacity: open ? 0 : 1, transform: open ? 'translateY(-10px)' : 'none' }}
+          style={{ transition: `opacity 700ms ease-out ${T.flap - 400}ms, transform 900ms ${EASE} ${T.flap - 400}ms`, opacity: open ? 0 : 1, transform: open ? 'translateY(-12px)' : 'none' }}
         >
           With all our love,
           <br />
@@ -177,83 +181,108 @@ export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDon
           type="button"
           onClick={handleOpen}
           aria-label="Open the invitation"
-          className="group relative z-10 my-6 aspect-square w-[min(84vw,350px,52vh)] cursor-pointer select-none outline-none"
-          style={{ perspective: '1400px', containerType: 'inline-size' }}
+          className="group relative z-10 my-6 aspect-square w-[min(84vw,350px,50vh)] cursor-pointer select-none outline-none"
+          style={{
+            perspective: '1400px',
+            containerType: 'inline-size',
+            transition: `transform 1400ms ${EASE} ${T.flap}ms`,
+            transform: open ? 'translateY(12%)' : 'none',
+          }}
         >
-          {/* envelope body */}
-          <div className="absolute inset-0 rounded-[4px] shadow-[0_24px_40px_-18px_rgba(70,56,34,0.45),0_2px_6px_rgba(70,56,34,0.12)]" style={{ background: '#efe8dc' }} />
+          {/* envelope body (inner liner visible once opened) */}
+          <div className="absolute inset-0 overflow-hidden rounded-[4px] shadow-[0_24px_40px_-18px_rgba(70,56,34,0.45),0_2px_6px_rgba(70,56,34,0.12)]" style={{ background: 'linear-gradient(180deg,#e6dece,#efe8dc 55%)' }} />
 
           {/* inner card rising out */}
           <div
-            className="absolute inset-x-[7%] top-[6%] h-[80%] rounded-sm border border-hairline bg-ivory"
-            style={{ transition: `transform 700ms ${EASE} 650ms`, transform: open ? 'translateY(-26%)' : 'none' }}
+            className="absolute inset-x-[7%] top-[5%] z-[5] h-[82%] rounded-[3px] border border-hairline bg-ivory shadow-[0_-6px_18px_-8px_rgba(70,56,34,0.3)]"
+            style={{ transition: `transform 1300ms ${EASE} ${T.card}ms`, transform: open ? 'translateY(-46%)' : 'none' }}
           >
-            <p className="mt-[8%] text-center font-arabic text-[6cqw] text-forest/80" dir="rtl">
-              بِسْمِ اللَّهِ
-            </p>
+            <div className="absolute inset-[3.5%] rounded-[2px] border border-sage/25" />
+            <div className="relative flex flex-col items-center pt-[7%]">
+              <p className="font-arabic text-forest/85" style={{ fontSize: '5.4cqw' }} dir="rtl" lang="ar">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+              </p>
+              <LeafPearlDivider className="mt-[2cqw] scale-[.7]" />
+              <p className="mt-[2cqw] font-script leading-[1.05] text-forest" style={{ fontSize: '8cqw' }}>
+                Mohammed Hadi
+                <br />
+                <span className="font-serif italic text-sage" style={{ fontSize: '4.6cqw' }}>&amp;</span>
+                <br />
+                Anam Fatema
+              </p>
+              <p className="mt-[2.5cqw] font-serif tracking-[0.2em] text-forest/75" style={{ fontSize: '3.6cqw' }}>
+                28 · 01 · 2027
+              </p>
+            </div>
           </div>
 
           {/* side & bottom folds */}
-          <div className="absolute inset-0" style={{ filter: 'drop-shadow(1px 0 1.5px rgba(90,74,50,.22))' }}>
+          <div className="absolute inset-0 z-10" style={{ filter: 'drop-shadow(1px 0 1.5px rgba(90,74,50,.22))' }}>
             <div className="absolute inset-0 overflow-hidden rounded-l-[4px]" style={{ background: FOLD_BG, clipPath: 'polygon(0 0, 52% 55%, 0 100%)' }}>
               <EmbossPeonyRelief className="absolute -left-[6%] top-[28%] w-[44%] -rotate-[70deg] opacity-90" />
             </div>
           </div>
-          <div className="absolute inset-0" style={{ filter: 'drop-shadow(-1px 0 1.5px rgba(90,74,50,.22))' }}>
+          <div className="absolute inset-0 z-10" style={{ filter: 'drop-shadow(-1px 0 1.5px rgba(90,74,50,.22))' }}>
             <div className="absolute inset-0 overflow-hidden rounded-r-[4px]" style={{ background: FOLD_BG, clipPath: 'polygon(100% 0, 48% 55%, 100% 100%)' }}>
               <EmbossPeonyRelief className="absolute -right-[6%] top-[28%] w-[44%] rotate-[70deg] opacity-90" />
             </div>
           </div>
-          <div className="absolute inset-0" style={{ filter: 'drop-shadow(0 -1.5px 1.5px rgba(90,74,50,.2))' }}>
+          <div className="absolute inset-0 z-10" style={{ filter: 'drop-shadow(0 -1.5px 1.5px rgba(90,74,50,.2))' }}>
             <div className="absolute inset-0 overflow-hidden rounded-b-[4px]" style={{ background: 'linear-gradient(180deg,#f6f2ea,#ede6d9)', clipPath: 'polygon(0 100%, 50% 50%, 100% 100%)' }}>
               <EmbossBranch className="absolute bottom-[2%] left-[14%] w-[30%]" flower={false} />
               <EmbossBranch className="absolute bottom-[2%] right-[14%] w-[30%] -scale-x-100" flower={false} />
             </div>
           </div>
 
-          {/* top flap */}
+          {/* top flap: drops behind the card once it passes vertical */}
           <div
             className="absolute inset-0 origin-top"
             style={{
               transformStyle: 'preserve-3d',
-              transition: `transform 750ms ${EASE} 350ms, opacity 400ms ease-out 800ms`,
-              transform: open ? 'rotateX(-178deg)' : 'rotateX(0deg)',
-              opacity: open ? 0 : 1,
-              filter: 'drop-shadow(0 4px 4px rgba(90,74,50,.22))',
+              zIndex: open ? 1 : 20,
+              transition: `transform ${T.flapDur}ms ${SOFT} ${T.flap}ms, z-index 0s linear ${T.flap + T.flapDur / 2}ms`,
+              transform: open ? 'rotateX(-180deg)' : 'rotateX(0deg)',
             }}
           >
-            <div
-              className="absolute inset-0 overflow-hidden rounded-t-[4px]"
-              style={{ background: 'linear-gradient(180deg,#fbf9f4 0%,#f4efe5 70%,#efe8db 100%)', clipPath: 'polygon(0 0, 100% 0, 50% 62%)', backfaceVisibility: 'hidden' }}
-            >
-              <EmbossBranch className="absolute left-[2%] top-[18%] w-[30%] rotate-[20deg]" />
-              <EmbossBranch className="absolute right-[2%] top-[18%] w-[30%] -scale-x-100 -rotate-[20deg]" />
-              <div className="absolute inset-x-0 top-[8%] flex flex-col items-center">
-                <p className="whitespace-nowrap font-script leading-none text-forest" style={{ fontSize: '6.3cqw' }}>
-                  Mohammed Hadi &amp; Anam Fatema
-                </p>
-                <LeafPearlDivider className="mt-[4cqw] scale-[.8]" />
-                <p className="mt-[2.2cqw] font-serif font-medium tracking-[0.18em] text-forest/80" style={{ fontSize: '4.4cqw' }}>
-                  28.01.2027
-                </p>
+            <div className="absolute inset-0" style={{ backfaceVisibility: 'hidden', filter: 'drop-shadow(0 4px 4px rgba(90,74,50,.22))' }}>
+              <div className="absolute inset-0 overflow-hidden rounded-t-[4px]" style={{ background: 'linear-gradient(180deg,#fbf9f4 0%,#f4efe5 70%,#efe8db 100%)', clipPath: FLAP_CLIP }}>
+                <EmbossBranch className="absolute left-[2%] top-[18%] w-[30%] rotate-[20deg]" />
+                <EmbossBranch className="absolute right-[2%] top-[18%] w-[30%] -scale-x-100 -rotate-[20deg]" />
+                <div className="absolute inset-x-0 top-[8%] flex flex-col items-center">
+                  <p className="whitespace-nowrap font-script leading-none text-forest" style={{ fontSize: '6.3cqw' }}>
+                    Mohammed Hadi &amp; Anam Fatema
+                  </p>
+                  <LeafPearlDivider className="mt-[4cqw] scale-[.8]" />
+                  <p className="mt-[2.2cqw] font-serif font-medium tracking-[0.18em] text-forest/80" style={{ fontSize: '4.4cqw' }}>
+                    28.01.2027
+                  </p>
+                </div>
+              </div>
+            </div>
+            {/* inside of the flap */}
+            <div className="absolute inset-0" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)', filter: 'drop-shadow(0 -2px 3px rgba(90,74,50,.18))' }}>
+              <div className="absolute inset-0 overflow-hidden" style={{ background: 'linear-gradient(0deg,#ece4d6,#e4dbca)', clipPath: FLAP_CLIP }}>
+                <EmbossBranch className="absolute left-1/2 top-[6%] w-[34%] -translate-x-1/2 rotate-[135deg] opacity-70" flower={false} />
               </div>
             </div>
           </div>
 
-          <RibbonHalf side="left" open={open} />
-          <RibbonHalf side="right" open={open} />
+          <div className="absolute inset-0 z-30">
+            <RibbonHalf side="left" open={open} />
+            <RibbonHalf side="right" open={open} />
+          </div>
 
           {/* wax seal */}
           <span
-            className="absolute left-1/2 top-[55.5%] block aspect-square w-[27%]"
+            className="absolute left-1/2 top-[55.5%] z-40 block aspect-square w-[27%]"
             style={{
-              transition: `transform 500ms ${EASE}, opacity 450ms ease-out, filter 450ms ease-out`,
-              transform: `translate(-50%,-50%) ${open ? 'scale(1.25)' : 'scale(1)'}`,
+              transition: `transform 900ms ${EASE}, opacity 800ms ease-out 150ms, filter 800ms ease-out 150ms`,
+              transform: `translate(-50%,-50%) ${open ? 'scale(1.35)' : 'scale(1)'}`,
               opacity: open ? 0 : 1,
-              filter: open ? 'blur(6px)' : 'none',
+              filter: open ? 'blur(8px)' : 'none',
             }}
           >
-            <span className="seal-breathe absolute inset-[4%] rounded-full" />
+            <span className={`absolute inset-[4%] rounded-full ${open ? '' : 'seal-breathe'}`} />
             <span className="relative block h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04] group-active:scale-95">
               <WaxSeal />
             </span>
@@ -262,7 +291,7 @@ export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDon
 
         <div
           className="relative z-10 flex flex-col items-center"
-          style={{ transition: 'opacity 400ms ease-out', opacity: open ? 0 : 1 }}
+          style={{ transition: 'opacity 600ms ease-out', opacity: open ? 0 : 1 }}
         >
           <p className="text-[1.5rem] tracking-wide text-forest">Tap the seal to open</p>
           <div className="mt-2 flex items-center gap-2 text-sage">

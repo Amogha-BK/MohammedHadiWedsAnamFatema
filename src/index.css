@@ -131,3 +131,29 @@
   text-transform: uppercase;
   color: var(--color-sage);
 }
+
+/* Timeline icon animations */
+@keyframes draw-long { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
+.draw-icon :is(path, circle):not(.steam):not(.twinkle) { stroke-dasharray: 240; stroke-dashoffset: 240; }
+.in .draw-icon :is(path, circle):not(.steam):not(.twinkle) { animation: draw-long 2.4s cubic-bezier(0.45, 0, 0.2, 1) var(--d, 0ms) forwards; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+.twinkle { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.in .twinkle { animation: twinkle 2.6s ease-in-out 2.4s infinite; }
+
+@keyframes lid-lift {
+  0%, 62%, 100% { transform: none; }
+  74% { transform: translateY(-4px) rotate(-6deg); }
+  86% { transform: translateY(-1px) rotate(-1deg); }
+}
+.cloche-lid { transform-box: view-box; transform-origin: 12px 46px; }
+.in .cloche-lid { animation: lid-lift 4.2s ease-in-out 3s infinite; }
+
+@keyframes pearl-ripple {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+.pearl-ripple { animation: pearl-ripple 2.4s ease-out 0.6s infinite; }
