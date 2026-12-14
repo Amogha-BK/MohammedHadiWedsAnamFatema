@@ -1,0 +1,2 @@
+# Vercel builds these invitation images from the Git checkout.
+*.webp -filter -diff -merge -text
