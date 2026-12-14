@@ -235,14 +235,14 @@ export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDon
             <div className="absolute inset-0" style={{ backfaceVisibility: 'hidden', filter: 'drop-shadow(0 3px 3px rgba(90,74,50,.25))' }}>
               <div className="absolute inset-0 overflow-hidden" style={{ clipPath: FLAP_CLIP }}>
                 <img src={envelopeImg} alt="" draggable={false} className="h-full w-full rounded-t-[3px] object-cover" style={{ filter: 'sepia(.16) saturate(1.15) brightness(1.03)' }} />
-                <div className="absolute inset-x-0 top-[13%] flex flex-col items-center">
-                  <p className="text-center font-script leading-[1.08] text-forest [text-shadow:0_1px_0_rgba(255,255,255,0.6)]" style={{ fontSize: '8.4cqw' }}>
-                    Mohammed Hadi
-                    <br />
-                    <span className="mr-[0.32em] font-script">&amp;</span>Anam Fatema
+                <div className="absolute inset-x-0 top-[8%] flex flex-col items-center">
+                  <p className="text-center font-script leading-[1.02] text-forest [text-shadow:0_1px_0_rgba(255,255,255,0.6)]" style={{ fontSize: '8cqw' }}>
+                    <span className="block">Mohammed Hadi</span>
+                    <span className="block" style={{ fontSize: '5.6cqw' }}>&amp;</span>
+                    <span className="block">Anam Fatema</span>
                   </p>
-                  <LeafPearlDivider className="mt-[2.6cqw] scale-[.85]" />
-                  <p className="mt-[1.8cqw] font-serif font-medium tracking-[0.16em] text-forest/85" style={{ fontSize: '4.6cqw' }}>
+                  <LeafPearlDivider className="mt-[1.8cqw] scale-[.8]" />
+                  <p className="mt-[1.2cqw] font-serif font-medium tracking-[0.16em] text-forest/85" style={{ fontSize: '4.2cqw' }}>
                     28.01.2027
                   </p>
                 </div>
