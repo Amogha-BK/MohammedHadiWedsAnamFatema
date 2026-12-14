@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import Envelope from './components/Envelope'
-import { MusicButton, MusicHost, useMusic } from './components/Music'
+import { MusicButton, useMusic } from './components/Music'
 import { DressCode, Footer, Hero, Parents, Rsvp, SaveTheDate, SectionBreak, SpecialNote, Timeline, Venue } from './components/Sections'
 
 export default function App() {
@@ -25,7 +25,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <MusicHost hostRef={music.host} />
+      <audio
+        ref={music.audio}
+        src={`${import.meta.env.BASE_URL}wedding-nasheed.mp3`}
+        preload="auto"
+        loop
+        onPlay={() => music.setPlaying(true)}
+        onPause={() => music.setPlaying(false)}
+        onError={() => music.setPlaying(false)}
+      />
       <MusicButton playing={music.playing} onToggle={music.toggle} visible={opened} />
 
       <main
