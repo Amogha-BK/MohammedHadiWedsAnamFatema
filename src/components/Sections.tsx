@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import pin from '../assets/pin.webp'
 import silk from '../assets/silk.webp'
-import { BotanicalDivider, BowDivider, DiamondDivider, EmbossBranch, Floral, Icon, LeafPearlDivider, Pearl, Reveal } from './ornaments'
+import { BotanicalDivider, BowDivider, DiamondDivider, EmbossBranch, Floral, Icon, LeafPearlDivider, Pearl, Reveal, ScriptName } from './ornaments'
 
 const MAP_URL = 'https://maps.app.goo.gl/aR1uQKUpP7etPUtn6?g_st=ic'
 const WA_NUMBER = '919429166214'
@@ -94,11 +94,11 @@ export function Hero() {
       <Reveal className="mt-8" delay={100}>
         <h1 className="font-script font-normal leading-[1.15] text-forest">
           <span className="block whitespace-nowrap" style={{ fontSize: 'clamp(2.7rem, 13.5vw, 3.7rem)' }}>
-            Mohammed Hadi
+            <ScriptName text="Mohammed Hadi" />
           </span>
           <span className="my-1 block font-serif text-[1.8rem] italic text-sage">&amp;</span>
           <span className="block whitespace-nowrap" style={{ fontSize: 'clamp(2.7rem, 13.5vw, 3.7rem)' }}>
-            Anam Fatema
+            <ScriptName text="Anam Fatema" />
           </span>
         </h1>
         <LeafPearlDivider className="mt-6" />

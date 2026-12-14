@@ -326,3 +326,26 @@ export const Icon = {
     </svg>
   ),
 }
+
+/* Script name with unmistakable serif capitals for each word's initial */
+export function ScriptName({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(' ').map((word, i) => (
+        <span key={i}>
+          {i > 0 && ' '}
+          {/^[A-Z]/.test(word) ? (
+            <>
+              <span className="font-serif font-medium not-italic" style={{ fontSize: '0.9em', letterSpacing: '0.01em', marginRight: '0.04em' }}>
+                {word[0]}
+              </span>
+              {word.slice(1)}
+            </>
+          ) : (
+            word
+          )}
+        </span>
+      ))}
+    </>
+  )
+}
