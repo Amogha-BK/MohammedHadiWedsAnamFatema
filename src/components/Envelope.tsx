@@ -136,7 +136,7 @@ function RibbonHalf({ side, open }: { side: 'left' | 'right'; open: boolean }) {
   )
 }
 
-export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDone: () => void }) {
+export default function Envelope({ onOpen, onReveal, onDone }: { onOpen: () => void; onReveal: () => void; onDone: () => void }) {
   const [open, setOpen] = useState(false)
   const [fade, setFade] = useState(false)
 
@@ -144,11 +144,13 @@ export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDon
     if (!open) return
     const t1 = setTimeout(() => setFade(true), T.fade)
     const t2 = setTimeout(onDone, T.done)
+    const t3 = setTimeout(onReveal, T.fade + 150)
     return () => {
       clearTimeout(t1)
       clearTimeout(t2)
+      clearTimeout(t3)
     }
-  }, [open, onDone])
+  }, [open, onDone, onReveal])
 
   const handleOpen = () => {
     if (open) return
@@ -163,7 +165,7 @@ export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDon
     >
       <ChiffonDefs />
       <div className="relative flex h-full w-full max-w-[430px] flex-col items-center justify-between overflow-hidden bg-parchment px-4 py-[max(1.75rem,4.5vh)] shadow-[0_0_60px_rgba(80,66,44,0.18)]">
-        <img src={splashBg} alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03] object-cover" />
+        <img src={splashBg} alt="" aria-hidden className="pointer-events-none absolute inset-0 splash-drift h-full w-full object-cover" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[26%] bg-[radial-gradient(ellipse_62%_70%_at_55%_45%,rgba(247,243,235,0.92),rgba(247,243,235,0.55)_55%,transparent_80%)]" />
 
         <p

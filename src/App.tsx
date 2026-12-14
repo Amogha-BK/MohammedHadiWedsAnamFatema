@@ -6,6 +6,7 @@ import { DressCode, Footer, Hero, Parents, Rsvp, SaveTheDate, SectionBreak, Spec
 export default function App() {
   const [opened, setOpened] = useState(false)
   const [overlay, setOverlay] = useState(true)
+  const [revealed, setRevealed] = useState(false)
   const music = useMusic()
 
   useEffect(() => {
@@ -20,6 +21,7 @@ export default function App() {
   }, [music])
 
   const handleDone = useCallback(() => setOverlay(false), [])
+  const handleReveal = useCallback(() => setRevealed(true), [])
 
   return (
     <div className="min-h-screen">
@@ -27,7 +29,7 @@ export default function App() {
       <MusicButton playing={music.playing} onToggle={music.toggle} visible={opened} />
 
       <main
-        className="paper relative mx-auto max-w-[430px] overflow-hidden shadow-[0_0_0_1px_rgba(216,209,197,0.6),0_30px_80px_-20px_rgba(80,66,44,0.28)]"
+        className={`paper relative mx-auto max-w-[430px] overflow-hidden ${revealed ? 'is-open' : ''} shadow-[0_0_0_1px_rgba(216,209,197,0.6),0_30px_80px_-20px_rgba(80,66,44,0.28)]`}
         aria-hidden={overlay}
       >
         <Hero />
@@ -46,7 +48,7 @@ export default function App() {
         <Footer />
       </main>
 
-      {overlay && <Envelope onOpen={handleOpen} onDone={handleDone} />}
+      {overlay && <Envelope onOpen={handleOpen} onReveal={handleReveal} onDone={handleDone} />}
     </div>
   )
 }

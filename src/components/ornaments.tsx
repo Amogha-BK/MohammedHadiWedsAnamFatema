@@ -112,7 +112,7 @@ function Rosette({ x, y, r = 16 }: { x: number; y: number; r?: number }) {
 export function EmbossBranch({ className = '', style, flower = true }: { className?: string; style?: CSSProperties; flower?: boolean }) {
   return (
     <svg viewBox="0 0 200 200" className={`emboss ${className}`} style={style} aria-hidden>
-      <g fill="#f6f1e8" stroke="#ebe3d5" strokeWidth=".6">
+      <g className="emboss-sway" fill="#f6f1e8" stroke="#ebe3d5" strokeWidth=".6">
         <path d="M8 196C30 150 52 112 96 78S170 26 196 8" fill="none" strokeWidth="2.2" stroke="#efe8dc" />
         <path d="M60 112c-14 6-26 2-34-6" fill="none" strokeWidth="1.4" stroke="#efe8dc" />
         {BRANCH_LEAVES.map(([x, y, a, s], i) => (
@@ -152,6 +152,8 @@ type Corner = 'tl' | 'tr' | 'bl' | 'br'
 const FLIP: Record<Corner, string> = { tr: 'scale(1,1)', tl: 'scale(-1,1)', br: 'scale(1,-1)', bl: 'scale(-1,-1)' }
 const POS: Record<Corner, string> = { tr: 'top-0 right-0', tl: 'top-0 left-0', br: 'bottom-0 right-0', bl: 'bottom-0 left-0' }
 
+const ORIGIN: Record<Corner, string> = { tr: '100% 0%', tl: '0% 0%', br: '100% 100%', bl: '0% 100%' }
+
 export function Floral({ corner, size = 220, className = '', depth = 0.06 }: { corner: Corner; size?: number; className?: string; depth?: number }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -169,24 +171,78 @@ export function Floral({ corner, size = 220, className = '', depth = 0.06 }: { c
     }
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.classList.add('in')
+          io.disconnect()
+        }
+      },
+      { threshold: 0.2 },
+    )
+    io.observe(el)
     return () => {
       window.removeEventListener('scroll', onScroll)
       cancelAnimationFrame(raf)
+      io.disconnect()
     }
   }, [depth])
 
+  // Stable pseudo-random sway timing per corner/size so clusters never move in lockstep
+  const seed = (size * 7 + corner.charCodeAt(1) * 13) % 17
+  const vars = {
+    '--origin': ORIGIN[corner],
+    '--sway-dur': `${6.5 + (seed % 5) * 0.7}s`,
+    '--sway-delay': `${-(seed % 6)}s`,
+    '--sway-dir': corner === 'tl' || corner === 'br' ? '-1' : '1',
+  } as CSSProperties
+
   return (
-    <div ref={ref} aria-hidden className={`pointer-events-none absolute ${POS[corner]} ${className}`} style={{ width: size, height: size, willChange: 'transform' }}>
-      <img
-        src={peony}
-        alt=""
-        className="h-full w-full object-cover"
-        style={{
-          transform: FLIP[corner],
-          WebkitMaskImage: 'radial-gradient(circle at 100% 0%, #000 34%, transparent 70%)',
-          maskImage: 'radial-gradient(circle at 100% 0%, #000 34%, transparent 70%)',
-        }}
-      />
+    <div ref={ref} aria-hidden className={`floral pointer-events-none absolute ${POS[corner]} ${className}`} style={{ width: size, height: size, willChange: 'transform', ...vars }}>
+      <div className="floral-bloom h-full w-full">
+        <div className="floral-sway h-full w-full">
+          <img
+            src={peony}
+            alt=""
+            className="h-full w-full object-cover"
+            style={{
+              transform: FLIP[corner],
+              WebkitMaskImage: 'radial-gradient(circle at 100% 0%, #000 34%, transparent 70%)',
+              maskImage: 'radial-gradient(circle at 100% 0%, #000 34%, transparent 70%)',
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Drifting petals ---------- */
+const PETALS = [
+  { left: 8, dur: 14, delay: 0, size: 14, drift: 40, hue: '#f3d9d6' },
+  { left: 22, dur: 18, delay: 4, size: 10, drift: -30, hue: '#f8ebe6' },
+  { left: 38, dur: 16, delay: 9, size: 12, drift: 35, hue: '#f1d3cf' },
+  { left: 55, dur: 20, delay: 2, size: 9, drift: -45, hue: '#faf1ec' },
+  { left: 70, dur: 15, delay: 7, size: 13, drift: 30, hue: '#f3d9d6' },
+  { left: 84, dur: 19, delay: 12, size: 11, drift: -35, hue: '#f8ebe6' },
+  { left: 46, dur: 22, delay: 15, size: 8, drift: 25, hue: '#efcdc8' },
+]
+
+export function Petals({ className = '' }: { className?: string }) {
+  return (
+    <div aria-hidden className={`petals pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
+      {PETALS.map((p, i) => (
+        <span
+          key={i}
+          className="petal absolute -top-6"
+          style={{ left: `${p.left}%`, '--dur': `${p.dur}s`, '--delay': `${p.delay}s`, '--drift': `${p.drift}px` } as CSSProperties}
+        >
+          <svg width={p.size} height={p.size * 1.25} viewBox="0 0 20 25" className="petal-spin">
+            <path d="M10 0C16 5 20 12 17 19C15 23 12 25 10 25C8 25 5 23 3 19C0 12 4 5 10 0Z" fill={p.hue} />
+            <path d="M10 3C11 10 11 17 10 23" stroke="#e2bdb7" strokeWidth=".6" fill="none" opacity=".6" />
+          </svg>
+        </span>
+      ))}
     </div>
   )
 }

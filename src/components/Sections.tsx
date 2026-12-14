@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import pin from '../assets/pin.webp'
 import silk from '../assets/silk.webp'
-import { BotanicalDivider, BowDivider, DiamondDivider, EmbossBranch, Floral, Icon, LeafPearlDivider, Pearl, Reveal } from './ornaments'
+import { BotanicalDivider, BowDivider, DiamondDivider, EmbossBranch, Floral, Icon, LeafPearlDivider, Pearl, Petals, Reveal } from './ornaments'
 
 const MAP_URL = 'https://maps.app.goo.gl/aR1uQKUpP7etPUtn6?g_st=ic'
 const WA_NUMBER = '919429166214'
@@ -47,6 +47,7 @@ export function Hero() {
     <Section className="pt-36">
       <EmbossBranch className="pointer-events-none absolute -left-6 -top-2 w-44 rotate-[100deg] opacity-95" />
       <Floral corner="tr" size={250} className="-right-8 -top-8" depth={0.05} />
+      <Petals />
 
       <Reveal>
         <p dir="rtl" lang="ar" className="font-arabic text-[2rem] leading-[2] text-forest">
@@ -153,6 +154,7 @@ export function Parents() {
         <p className="mt-5 text-[2rem] font-medium tracking-[0.06em] text-forest">28 January 2027</p>
       </Reveal>
       <Floral corner="bl" size={210} className="-bottom-6 -left-8" depth={0.04} />
+      <Floral corner="br" size={120} className="-bottom-4 -right-6 opacity-80" depth={0.02} />
     </Section>
   )
 }
@@ -231,7 +233,9 @@ export function SaveTheDate() {
   ] as const
 
   return (
-    <Section className="bg-gradient-to-b from-transparent via-card/50 to-transparent">
+    <Section className="bg-gradient-to-b from-transparent via-card/50 to-transparent pt-28">
+      <Floral corner="tl" size={170} className="-left-8 -top-4" depth={0.05} />
+      <Floral corner="br" size={150} className="-bottom-4 -right-8" depth={0.04} />
       <EmbossBranch className="pointer-events-none absolute -right-10 top-24 w-48 -scale-x-100 rotate-[30deg] opacity-80" flower={false} />
       <Title>Save the date</Title>
 
@@ -455,7 +459,9 @@ function Swatch({ name, color, delay }: { name: string; color: string; delay: nu
 
 export function DressCode() {
   return (
-    <Section className="pt-24">
+    <Section className="pb-28 pt-28">
+      <Floral corner="tr" size={180} className="-right-8 -top-4" depth={0.05} />
+      <Floral corner="bl" size={160} className="-bottom-4 -left-8" depth={0.04} />
       <Title>Dress code</Title>
       <Reveal className="mt-8">
         <p className="text-[1.8rem] font-semibold leading-tight text-forest">Pastel colours</p>
@@ -577,7 +583,9 @@ export function Rsvp() {
     'w-full rounded-xl border bg-ivory/90 py-3 pl-11 pr-4 text-[1.08rem] text-forest placeholder:text-forest/40 outline-none transition-all duration-300 focus:border-sage focus:bg-ivory focus:shadow-[0_0_0_4px_rgba(111,130,113,0.15)]'
 
   return (
-    <Section id="rsvp">
+    <Section id="rsvp" className="pb-28 pt-28">
+      <Floral corner="tl" size={170} className="-left-8 -top-4" depth={0.05} />
+      <Floral corner="br" size={150} className="-bottom-4 -right-8" depth={0.04} />
       <Title>Will you celebrate with us?</Title>
       <Reveal>
         <p className="mt-4 text-[1.12rem] italic text-forest/75">Kindly let us know at your earliest convenience</p>
@@ -746,6 +754,7 @@ export function Rsvp() {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden px-7 pb-40 pt-10 text-center">
+      <Petals />
       <Reveal>
         <BotanicalDivider />
         <p className="mx-auto mt-6 max-w-[17rem] font-script text-[2.1rem] leading-[1.2] text-forest">Thank you for your reply — all our love to you</p>
