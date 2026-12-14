@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import envelopeImg from '../assets/envelope.webp'
 import splashBg from '../assets/splash-bg.webp'
 import { BowDivider, LeafPearlDivider } from './ornaments'
@@ -137,8 +137,22 @@ function RibbonHalf({ side, open }: { side: 'left' | 'right'; open: boolean }) {
 }
 
 export default function Envelope({ onOpen, onReveal, onDone }: { onOpen: () => void; onReveal: () => void; onDone: () => void }) {
+  const scene = useRef<HTMLDivElement>(null)
+  const [artworkReady, setArtworkReady] = useState(false)
   const [open, setOpen] = useState(false)
   const [fade, setFade] = useState(false)
+
+  useEffect(() => {
+    if (!scene.current) return
+    let active = true
+    const artwork = Array.from(scene.current.querySelectorAll('img'))
+    void Promise.allSettled(artwork.map((img) => img.decode())).then(() => {
+      if (active) setArtworkReady(true)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -164,8 +178,8 @@ export default function Envelope({ onOpen, onReveal, onDone }: { onOpen: () => v
       style={{ transition: `opacity 800ms ${SOFT}`, opacity: fade ? 0 : 1, pointerEvents: fade ? 'none' : 'auto' }}
     >
       <ChiffonDefs />
-      <div className="relative flex h-full w-full max-w-[430px] flex-col items-center justify-between overflow-hidden bg-parchment px-4 py-[max(1.75rem,4.5vh)] shadow-[0_0_60px_rgba(80,66,44,0.18)]">
-        <img src={splashBg} alt="" aria-hidden className="pointer-events-none absolute inset-0 splash-drift h-full w-full object-cover" />
+      <div ref={scene} className={`relative flex h-full w-full max-w-[430px] flex-col items-center justify-between overflow-hidden bg-parchment px-4 py-[max(1.75rem,4.5vh)] shadow-[0_0_60px_rgba(80,66,44,0.18)] ${artworkReady ? '' : '[&>*]:invisible'}`}>
+        <img src={splashBg} alt="" aria-hidden fetchPriority="high" className="pointer-events-none absolute inset-0 splash-drift h-full w-full object-cover" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[26%] bg-[radial-gradient(ellipse_62%_70%_at_55%_45%,rgba(247,243,235,0.92),rgba(247,243,235,0.55)_55%,transparent_80%)]" />
 
         <p
@@ -180,6 +194,7 @@ export default function Envelope({ onOpen, onReveal, onDone }: { onOpen: () => v
         <button
           type="button"
           onClick={handleOpen}
+          disabled={!artworkReady}
           aria-label="Open the invitation"
           className="group relative z-10 my-5 aspect-square w-[min(92vw,400px,54vh)] cursor-pointer select-none outline-none"
           style={{
@@ -221,7 +236,9 @@ export default function Envelope({ onOpen, onReveal, onDone }: { onOpen: () => v
 
           {/* embossed pocket (photo, minus the flap) */}
           <div className="absolute inset-0 z-10" style={{ filter: 'drop-shadow(0 -1px 1.5px rgba(90,74,50,.18))' }}>
-            <img src={envelopeImg} alt="" draggable={false} className="h-full w-full rounded-[3px] object-cover" style={{ clipPath: POCKET_CLIP, filter: 'sepia(.16) saturate(1.15) brightness(1.03)' }} />
+            <div className="h-full w-full rounded-[3px] bg-card" style={{ clipPath: POCKET_CLIP }}>
+              <img src={envelopeImg} alt="" draggable={false} fetchPriority="high" className="h-full w-full rounded-[3px] object-cover" style={{ filter: 'sepia(.16) saturate(1.15) brightness(1.03)' }} />
+            </div>
           </div>
 
           {/* top flap: drops behind the card once it passes vertical */}
@@ -235,7 +252,7 @@ export default function Envelope({ onOpen, onReveal, onDone }: { onOpen: () => v
             }}
           >
             <div className="absolute inset-0" style={{ backfaceVisibility: 'hidden', filter: 'drop-shadow(0 3px 3px rgba(90,74,50,.25))' }}>
-              <div className="absolute inset-0 overflow-hidden" style={{ clipPath: FLAP_CLIP }}>
+              <div className="absolute inset-0 overflow-hidden bg-card" style={{ clipPath: FLAP_CLIP }}>
                 <img src={envelopeImg} alt="" draggable={false} className="h-full w-full rounded-t-[3px] object-cover" style={{ filter: 'sepia(.16) saturate(1.15) brightness(1.03)' }} />
                 <div className="absolute inset-x-0 top-[8%] flex flex-col items-center">
                   <p className="text-center font-script leading-[1.02] text-forest [text-shadow:0_1px_0_rgba(255,255,255,0.6)]" style={{ fontSize: '8cqw' }}>
