@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import Envelope from './components/Envelope'
 import { MusicButton, MusicHost, useMusic } from './components/Music'
-import { Footer, Hero, Parents, Rsvp, SaveTheDate, SectionBreak, SpecialNote, Timeline, Venue } from './components/Sections'
+import { DressCode, Footer, Hero, Parents, Rsvp, SaveTheDate, SectionBreak, SpecialNote, Timeline, Venue } from './components/Sections'
 
 export default function App() {
   const [opened, setOpened] = useState(false)
@@ -37,6 +37,8 @@ export default function App() {
         <SectionBreak />
         <Timeline />
         <Venue />
+        <SectionBreak />
+        <DressCode />
         <SectionBreak />
         <SpecialNote />
         <SectionBreak />

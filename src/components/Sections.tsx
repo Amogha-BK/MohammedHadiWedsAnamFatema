@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import pin from '../assets/pin.webp'
+import silk from '../assets/silk.webp'
 import { BotanicalDivider, BowDivider, DiamondDivider, EmbossBranch, Floral, Icon, LeafPearlDivider, Pearl, Reveal } from './ornaments'
 
 const MAP_URL = 'https://maps.app.goo.gl/aR1uQKUpP7etPUtn6?g_st=ic'
@@ -420,6 +421,65 @@ export function Venue() {
   )
 }
 
+/* 7a. DRESS CODE */
+const PASTELS = [
+  { name: 'Sage', color: '#b4c4ab' },
+  { name: 'Blush', color: '#eec3c4' },
+  { name: 'Lavender', color: '#d3c4e8' },
+  { name: 'Sky', color: '#b9cfe8' },
+  { name: 'Peach', color: '#f3cdb1' },
+]
+
+function Swatch({ name, color, delay }: { name: string; color: string; delay: number }) {
+  return (
+    <Reveal delay={delay}>
+      <figure className="group flex flex-col items-center">
+        <div
+          className="relative aspect-square w-full rounded-full bg-ivory p-[6px] shadow-[0_10px_22px_-12px_rgba(70,56,34,0.45),inset_0_0_0_1px_rgba(216,209,197,0.9)] transition-transform duration-500 ease-out group-hover:-translate-y-1"
+          role="img"
+          aria-label={`${name} silk swatch`}
+        >
+          <div className="relative h-full w-full overflow-hidden rounded-full">
+            <div className="h-full w-full" style={{ transform: `rotate(${delay * 0.6}deg)` }}>
+              <img src={silk} alt="" className="h-full w-full scale-125 object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-150" />
+            </div>
+            <div className="absolute inset-0 mix-blend-multiply" style={{ background: color }} />
+            <div className="absolute inset-0 rounded-full shadow-[inset_0_2px_6px_rgba(70,56,34,0.25)]" />
+          </div>
+        </div>
+        <figcaption className="mt-2 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-sage">{name}</figcaption>
+      </figure>
+    </Reveal>
+  )
+}
+
+export function DressCode() {
+  return (
+    <Section className="pt-24">
+      <Title>Dress code</Title>
+      <Reveal className="mt-8">
+        <p className="text-[1.8rem] font-semibold leading-tight text-forest">Pastel colours</p>
+        <p className="mt-1 text-[1.3rem] text-forest/85">Sage · blush · lavender · sky · peach</p>
+      </Reveal>
+      <div className="mx-auto mt-9 grid max-w-[22rem] grid-cols-6 gap-x-3 gap-y-5">
+        {PASTELS.map((p, i) => (
+          <div key={p.name} className={`col-span-2 ${i === 3 ? 'col-start-2' : ''}`}>
+            <Swatch {...p} delay={i * 110} />
+          </div>
+        ))}
+      </div>
+      <Reveal className="mt-10">
+        <LeafPearlDivider />
+        <p className="mt-5 text-[1.3rem] leading-[1.7] text-forest/90">
+          We'd love you to join us
+          <br />
+          in soft pastel tones
+        </p>
+      </Reveal>
+    </Section>
+  )
+}
+
 /* 7. SPECIAL NOTE */
 export function SpecialNote() {
   return (
@@ -664,13 +724,13 @@ export function Rsvp() {
         <p className="mt-2 text-[1.35rem] font-medium text-forest">Haji Abbasali M. Nayani</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2.5">
           {[
-            ['+91-9429166214', 'tel:+919429166214'],
-            ['+91-9824838714', 'tel:+919824838714'],
+            ['+91 94291 66214', 'tel:+919429166214'],
+            ['+91 98248 38714', 'tel:+919824838714'],
           ].map(([label, href]) => (
             <a
               key={href}
               href={href}
-              className="inline-flex items-center gap-2 rounded-full border border-sage/50 bg-ivory/70 px-4 py-2 text-[1.02rem] font-medium tabular-nums text-forest transition-all duration-300 hover:-translate-y-0.5 hover:border-sage hover:bg-ivory hover:shadow-[0_8px_18px_-10px_rgba(37,66,49,0.45)]"
+              className="inline-flex items-center gap-2 rounded-full border border-sage/50 bg-ivory/70 px-4 py-2 text-[1.05rem] font-medium tracking-[0.04em] text-forest [font-variant-numeric:lining-nums_tabular-nums] transition-all duration-300 hover:-translate-y-0.5 hover:border-sage hover:bg-ivory hover:shadow-[0_8px_18px_-10px_rgba(37,66,49,0.45)]"
             >
               <Icon.Phone className="h-4 w-4 text-sage" />
               {label}
