@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import envelopeImg from '../assets/envelope.webp'
 import splashBg from '../assets/splash-bg.webp'
-import { BowDivider, LeafPearlDivider, ScriptName } from './ornaments'
+import { BowDivider, LeafPearlDivider } from './ornaments'
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
 const SOFT = 'cubic-bezier(0.65, 0, 0.35, 1)'
@@ -205,11 +205,11 @@ export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDon
               </p>
               <LeafPearlDivider className="mt-[2cqw] scale-[.7]" />
               <p className="mt-[2cqw] font-script leading-[1.05] text-forest" style={{ fontSize: '7.6cqw' }}>
-                <ScriptName text="Mohammed Hadi" />
+                Mohammed Hadi
                 <br />
                 <span className="font-serif italic text-sage" style={{ fontSize: '4.4cqw' }}>&amp;</span>
                 <br />
-                <ScriptName text="Anam Fatema" />
+                Anam Fatema
               </p>
               <p className="mt-[2.5cqw] font-serif tracking-[0.2em] text-forest/75" style={{ fontSize: '3.4cqw' }}>
                 28 · 01 · 2027
@@ -237,9 +237,9 @@ export default function Envelope({ onOpen, onDone }: { onOpen: () => void; onDon
                 <img src={envelopeImg} alt="" draggable={false} className="h-full w-full rounded-t-[3px] object-cover" style={{ filter: 'sepia(.16) saturate(1.15) brightness(1.03)' }} />
                 <div className="absolute inset-x-0 top-[8%] flex flex-col items-center">
                   <p className="text-center font-script leading-[1.02] text-forest [text-shadow:0_1px_0_rgba(255,255,255,0.6)]" style={{ fontSize: '8cqw' }}>
-                    <span className="block"><ScriptName text="Mohammed Hadi" /></span>
+                    <span className="block">Mohammed Hadi</span>
                     <span className="block" style={{ fontSize: '5.6cqw' }}>&amp;</span>
-                    <span className="block"><ScriptName text="Anam Fatema" /></span>
+                    <span className="block">Anam Fatema</span>
                   </p>
                   <LeafPearlDivider className="mt-[1.8cqw] scale-[.8]" />
                   <p className="mt-[1.2cqw] font-serif font-medium tracking-[0.16em] text-forest/85" style={{ fontSize: '4.2cqw' }}>
