@@ -3,3 +3,4 @@ favicon.png -filter -diff -merge -text
 
 # Vercel serves this track directly from the Git checkout.
 wedding-nasheed.mp3 -filter -diff -merge -text
+nikah-share-cover.jpg -filter -diff -merge -text
