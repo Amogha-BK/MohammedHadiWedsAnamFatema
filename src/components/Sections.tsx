@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import pin from '../assets/pin.webp'
-import silk from '../assets/silk.webp'
 import { BotanicalDivider, BowDivider, DiamondDivider, EmbossBranch, Floral, Icon, LeafPearlDivider, Pearl, Petals, Reveal } from './ornaments'
 
 const MAP_URL = 'https://maps.app.goo.gl/aR1uQKUpP7etPUtn6?g_st=ic'
@@ -68,11 +67,11 @@ export function Hero() {
             <p dir="rtl" lang="ar" className="font-arabic text-[1.7rem] leading-[2.1] text-forest">
               وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ
             </p>
-            <p lang="gu" className="mt-3 font-gujarati text-[0.98rem] leading-[1.9] text-forest/85">
-              અને અલ્લાહે તમારી બંને વચ્ચે પ્રેમ અને રહેમત મૂકી.
+            <p className="mt-3 text-[1.2rem] italic leading-relaxed text-forest/85">
+              “And He placed love and mercy between the two of you.”❤️
             </p>
-            <figcaption lang="gu" className="mt-2 font-gujarati text-[0.8rem] text-sage">
-              સૂરા રુમ - 21
+            <figcaption className="mt-2 text-base text-sage">
+              Surah Ar-Rum (30:21)
             </figcaption>
           </div>
           {(['-left-[3px] -top-[3px]', '-right-[3px] -top-[3px]', '-left-[3px] -bottom-[3px]', '-right-[3px] -bottom-[3px]'] as const).map((p) => (
@@ -93,12 +92,12 @@ export function Hero() {
       </Reveal>
 
       <Reveal className="mt-8" delay={100}>
-        <h1 className="font-script font-normal leading-[1.15] text-forest">
-          <span className="block whitespace-nowrap" style={{ fontSize: 'clamp(2.7rem, 13.5vw, 3.7rem)' }}>
+        <h1 className="font-names text-[clamp(1.9rem,10.5vw,3.15rem)] font-medium leading-[1.2] text-forest">
+          <span className="block">
             Mohammed Hadi
           </span>
           <span className="my-1 block font-serif text-[1.8rem] italic text-sage">&amp;</span>
-          <span className="block whitespace-nowrap" style={{ fontSize: 'clamp(2.7rem, 13.5vw, 3.7rem)' }}>
+          <span className="block">
             Anam Fatema
           </span>
         </h1>
@@ -426,61 +425,27 @@ export function Venue() {
 }
 
 /* 7a. DRESS CODE */
-const PASTELS = [
-  { name: 'Sage', color: '#b4c4ab' },
-  { name: 'Blush', color: '#eec3c4' },
-  { name: 'Lavender', color: '#d3c4e8' },
-  { name: 'Sky', color: '#b9cfe8' },
-  { name: 'Peach', color: '#f3cdb1' },
-]
-
-function Swatch({ name, color, delay }: { name: string; color: string; delay: number }) {
-  return (
-    <Reveal delay={delay}>
-      <figure className="group flex flex-col items-center">
-        <div
-          className="relative aspect-square w-full rounded-full bg-ivory p-[6px] shadow-[0_10px_22px_-12px_rgba(70,56,34,0.45),inset_0_0_0_1px_rgba(216,209,197,0.9)] transition-transform duration-500 ease-out group-hover:-translate-y-1"
-          role="img"
-          aria-label={`${name} silk swatch`}
-        >
-          <div className="relative h-full w-full overflow-hidden rounded-full">
-            <div className="h-full w-full" style={{ transform: `rotate(${delay * 0.6}deg)` }}>
-              <img src={silk} alt="" className="h-full w-full scale-125 object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-150" />
-            </div>
-            <div className="absolute inset-0 mix-blend-multiply" style={{ background: color }} />
-            <div className="absolute inset-0 rounded-full shadow-[inset_0_2px_6px_rgba(70,56,34,0.25)]" />
-          </div>
-        </div>
-        <figcaption className="mt-2 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-sage">{name}</figcaption>
-      </figure>
-    </Reveal>
-  )
-}
-
 export function DressCode() {
   return (
-    <Section className="pb-28 pt-28">
-      <Floral corner="tr" size={180} className="-right-8 -top-4" depth={0.05} />
-      <Floral corner="bl" size={160} className="-bottom-4 -left-8" depth={0.04} />
-      <Title>Dress code</Title>
-      <Reveal className="mt-8">
-        <p className="text-[1.8rem] font-semibold leading-tight text-forest">Pastel colours</p>
-        <p className="mt-1 text-[1.3rem] text-forest/85">Sage · blush · lavender · sky · peach</p>
+    <Section className="bg-ivory/60">
+      <Reveal>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mx-auto size-7 text-sage">
+          <path d="M8 3 3 5.5 1.5 10l4 1.5L6 10v11h12V10l.5 1.5 4-1.5L21 5.5 16 3a4 4 0 0 1-8 0Z" />
+        </svg>
+        <h2 className="mt-4 font-script text-[2.75rem] leading-tight text-forest">Dress Code</h2>
+        <LeafPearlDivider className="mt-4" />
       </Reveal>
-      <div className="mx-auto mt-9 grid max-w-[22rem] grid-cols-6 gap-x-3 gap-y-5">
-        {PASTELS.map((p, i) => (
-          <div key={p.name} className={`col-span-2 ${i === 3 ? 'col-start-2' : ''}`}>
-            <Swatch {...p} delay={i * 110} />
-          </div>
-        ))}
-      </div>
-      <Reveal className="mt-10">
-        <LeafPearlDivider />
-        <p className="mt-5 text-[1.3rem] leading-[1.7] text-forest/90">
-          We'd love you to join us
-          <br />
-          in soft pastel tones
-        </p>
+
+      <Reveal className="mt-8">
+        <h3 className="text-[1.5rem] font-semibold text-forest">Women</h3>
+        <div className="mx-auto mt-2 h-px w-10 bg-hairline" aria-hidden />
+        <p className="mt-3 text-[1.2rem] leading-snug text-forest/85">Elegant traditional wear in soft pastels</p>
+      </Reveal>
+
+      <Reveal className="mt-12">
+        <h3 className="text-[1.5rem] font-semibold text-forest">Men</h3>
+        <div className="mx-auto mt-2 h-px w-10 bg-hairline" aria-hidden />
+        <p className="mt-3 text-[1.2rem] leading-snug text-forest/85">Sherwani, kurta or formal wear</p>
       </Reveal>
     </Section>
   )

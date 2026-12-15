@@ -221,7 +221,7 @@ export default function Envelope({ onOpen, onReveal, onDone }: { onOpen: () => v
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
               </p>
               <LeafPearlDivider className="mt-[2cqw] scale-[.7]" />
-              <p className="mt-[2cqw] font-script leading-[1.05] text-forest" style={{ fontSize: '7.6cqw' }}>
+              <p className="mt-[2cqw] font-names font-medium leading-[1.05] text-forest" style={{ fontSize: '7.6cqw' }}>
                 Mohammed Hadi
                 <br />
                 <span className="font-serif italic text-sage" style={{ fontSize: '4.4cqw' }}>&amp;</span>
@@ -255,7 +255,7 @@ export default function Envelope({ onOpen, onReveal, onDone }: { onOpen: () => v
               <div className="absolute inset-0 overflow-hidden bg-card" style={{ clipPath: FLAP_CLIP }}>
                 <img src={envelopeImg} alt="" draggable={false} className="h-full w-full rounded-t-[3px] object-cover" style={{ filter: 'sepia(.16) saturate(1.15) brightness(1.03)' }} />
                 <div className="absolute inset-x-0 top-[8%] flex flex-col items-center">
-                  <p className="text-center font-script leading-[1.02] text-forest [text-shadow:0_1px_0_rgba(255,255,255,0.6)]" style={{ fontSize: '8cqw' }}>
+                  <p className="text-center font-names font-medium leading-[1.02] text-forest [text-shadow:0_1px_0_rgba(255,255,255,0.6)]" style={{ fontSize: '8cqw' }}>
                     <span className="block">Mohammed Hadi</span>
                     <span className="block" style={{ fontSize: '5.6cqw' }}>&amp;</span>
                     <span className="block">Anam Fatema</span>
