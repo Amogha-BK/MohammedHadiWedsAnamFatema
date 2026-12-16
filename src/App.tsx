@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import weddingSong from './assets/saja-hai-bait-e-ali-o-zahra.mp3'
 import Envelope from './components/Envelope'
 import { MusicButton, useMusic } from './components/Music'
 import { Footer, Hero, Parents, RsvpContact, SaveTheDate, SectionBreak, SpecialNote, Timeline, Venue } from './components/Sections'
@@ -27,7 +28,7 @@ export default function App() {
     <div className="min-h-screen">
       <audio
         ref={music.audio}
-        src={`${import.meta.env.BASE_URL}wedding-nasheed.mp3`}
+        src={weddingSong}
         preload="auto"
         loop
         onPlay={() => music.setPlaying(true)}
@@ -43,7 +44,7 @@ export default function App() {
         <Hero />
         <Parents />
         <SectionBreak />
-        <SaveTheDate />
+          <SaveTheDate />
         <SectionBreak />
         <Timeline />
         <Venue />

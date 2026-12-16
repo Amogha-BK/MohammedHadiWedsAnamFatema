@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import pin from '../assets/pin.webp'
+import ScratchCard from './ScratchCard'
+import RevealConfetti from './RevealConfetti'
 import { BotanicalDivider, BowDivider, DiamondDivider, EmbossBranch, Floral, Icon, LeafPearlDivider, Pearl, Petals, Reveal } from './ornaments'
 
 const MAP_URL = 'https://maps.app.goo.gl/aR1uQKUpP7etPUtn6?g_st=ic'
@@ -214,18 +216,9 @@ function downloadIcs() {
   setTimeout(() => URL.revokeObjectURL(url), 1500)
 }
 
-const GOOGLE_CAL = `https://calendar.google.com/calendar/render?${new URLSearchParams({
-  action: 'TEMPLATE',
-  text: EVENT.title,
-  dates: `${EVENT.start}/${EVENT.end}`,
-  location: EVENT.location,
-  details: EVENT.details,
-  ctz: 'Asia/Kolkata',
-}).toString()}`
-
 export function SaveTheDate() {
   const t = useCountdown()
-  const [menu, setMenu] = useState(false)
+  const [dateRevealed, setDateRevealed] = useState(false)
   const pad = (n: number) => String(n).padStart(2, '0')
   const cells = [
     ['Days', t.days],
@@ -235,72 +228,60 @@ export function SaveTheDate() {
   ] as const
 
   return (
-    <Section className="bg-gradient-to-b from-transparent via-card/50 to-transparent pt-28">
-      <Floral corner="tl" size={170} className="-left-8 -top-4" depth={0.05} />
-      <Floral corner="br" size={150} className="-bottom-4 -right-8" depth={0.04} />
+    <Section aria-label="Save the date" className="min-h-svh bg-gradient-to-b from-transparent via-card/50 to-transparent pb-[clamp(10rem,26svh,15rem)] pt-[clamp(10rem,26svh,15rem)]">
+      <Floral corner="tl" size={220} className="save-date-floral -left-8 -top-4" depth={0.05} />
+      <Floral corner="br" size={220} className="save-date-floral save-date-floral-late -bottom-4 -right-8" depth={0.04} />
       <EmbossBranch className="pointer-events-none absolute -right-10 top-24 w-48 -scale-x-100 rotate-[30deg] opacity-80" flower={false} />
-      <Title>Save the date</Title>
 
-      <Reveal className="mt-8">
-        <p className="text-[7.5rem] font-light leading-[0.85] text-forest">28</p>
-        <p className="mt-2 text-[2.3rem] italic leading-tight text-forest">January</p>
-        <p className="mt-1 text-[1.15rem] font-medium tracking-[0.42em] text-sage">2027</p>
-        <DiamondDivider className="mt-6" />
-        <p className="mt-4 text-[1.4rem] text-forest">At 8:00 PM</p>
-        <DiamondDivider className="mt-4" />
-        <p className="mt-4 text-[1.1rem] italic text-forest/75">Counting down to our day</p>
+      <Reveal className="mx-auto max-w-[350px]">
+        <ScratchCard revealed={dateRevealed} onReveal={() => setDateRevealed(true)}>
+          <h2 className="label-track">Save the date</h2>
+          <p className="mt-2 text-[clamp(1.45rem,7vw,1.75rem)] font-medium italic leading-tight text-forest">28 January 2027</p>
+          <p className="mt-2 text-[1.05rem] text-forest">8:00 PM · Super Farm</p>
+        </ScratchCard>
       </Reveal>
+      {dateRevealed && <RevealConfetti />}
 
-      <Reveal className="mt-6" delay={120}>
-        {t.done ? (
-          <div className="pop-in rounded-2xl border border-sage/40 bg-ivory/70 px-6 py-7">
-            <div className="flex justify-center gap-1.5" aria-hidden>
-              <Pearl size={5} glow />
-              <Pearl size={8} glow />
-              <Pearl size={5} glow />
-            </div>
-            <p className="mt-3 font-script text-[2.6rem] leading-none text-forest">Today is the day!</p>
-            <p className="mt-2 text-[1.05rem] italic text-forest/75">Alhamdulillah — we can't wait to celebrate with you.</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-4 gap-2.5" role="timer" aria-live="off">
-            {cells.map(([label, v]) => (
-              <div key={label} className="rounded-2xl border border-sage/40 bg-ivory/60 px-1 py-3.5 shadow-[0_8px_20px_-14px_rgba(37,66,49,0.4),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-sm">
-                <p className="text-[2rem] font-medium leading-none tabular-nums text-forest">{label === 'Days' ? v : pad(v)}</p>
-                <p className="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-sage">{label}</p>
-              </div>
-            ))}
-          </div>
-        )}
-      </Reveal>
+      <div inert={!dateRevealed} className={`relative z-10 mx-auto grid max-w-[350px] transition-[grid-template-rows] duration-900 ease-out ${dateRevealed ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+        <div className={`min-h-0 overflow-hidden ${dateRevealed ? 'scratch-details-revealed' : 'invisible'}`}>
+          <p className="label-track pt-8">The countdown begins</p>
 
-      <Reveal className="mt-8">
-        <div className="relative inline-flex flex-col items-center">
-          <button
-            type="button"
-            onClick={() => setMenu((m) => !m)}
-            aria-expanded={menu}
-            className="inline-flex items-center gap-2 rounded-full border border-sage/70 bg-ivory/50 px-6 py-2.5 text-[1.08rem] font-medium text-forest transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-ivory hover:shadow-[0_8px_20px_-10px_rgba(37,66,49,0.45)]"
-          >
-            <Icon.Calendar className="h-[18px] w-[18px] text-sage" />
-            Add to calendar
-          </button>
-          <div
-            className={`grid w-64 transition-all duration-500 ease-out ${menu ? 'mt-3 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
-          >
-            <div className="overflow-hidden">
-              <div className="flex flex-col gap-2 rounded-2xl border border-hairline bg-ivory/80 p-2 text-[1rem]">
-                <button type="button" onClick={downloadIcs} tabIndex={menu ? 0 : -1} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-forest transition-colors hover:bg-card">
-                  <Icon.Download className="h-4 w-4 text-sage" /> Apple / Outlook (.ics)
-                </button>
-                <a href={GOOGLE_CAL} target="_blank" rel="noreferrer" tabIndex={menu ? 0 : -1} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-forest transition-colors hover:bg-card">
-                  <Icon.Google className="h-4 w-4 text-sage" /> Google Calendar
-                </a>
+          <div className="mt-4">
+            {t.done ? (
+              <div className="pop-in rounded-2xl border border-sage/40 bg-ivory/70 px-6 py-7">
+                <div className="flex justify-center gap-1.5" aria-hidden>
+                  <Pearl size={5} glow />
+                  <Pearl size={8} glow />
+                  <Pearl size={5} glow />
+                </div>
+                <p className="mt-3 font-script text-[2.6rem] leading-none text-forest">Today is the day!</p>
+                <p className="mt-2 text-[1.05rem] italic text-forest/75">Alhamdulillah — we can't wait to celebrate with you.</p>
               </div>
-            </div>
+            ) : (
+              <div className="grid grid-cols-4 rounded-2xl border border-sage/40 bg-ivory/70 py-4 shadow-[0_14px_34px_-16px_rgba(37,66,49,0.35)]" role="timer" aria-live="off">
+                {cells.map(([label, v]) => (
+                  <div key={label} className="px-1 [&+&]:border-l [&+&]:border-hairline">
+                    <p className="text-[2rem] font-medium leading-none tabular-nums text-forest">{label === 'Days' ? v : pad(v)}</p>
+                    <p className="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-sage">{label}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="mt-6">
+            <p className="text-[1.25rem] italic text-forest">We look forward to celebrating with you.</p>
+            <button
+              type="button"
+              onClick={downloadIcs}
+              className="mb-2 mt-5 inline-flex items-center gap-2 rounded-full border border-sage/70 bg-ivory/50 px-6 py-2.5 text-[1.08rem] font-medium text-forest transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-ivory hover:shadow-[0_8px_20px_-10px_rgba(37,66,49,0.45)]"
+            >
+              <Icon.Calendar className="h-[18px] w-[18px] text-sage" />
+              Add to calendar
+            </button>
           </div>
         </div>
-      </Reveal>
+      </div>
     </Section>
   )
 }
