@@ -307,7 +307,7 @@ function useInView<T extends HTMLElement>(threshold = 0.3) {
   return [ref, inView] as const
 }
 
-function Milestone({ time, title, sub, icon, delay, titleFirst = false }: { time: string; title: string; sub: string; icon: ReactNode; delay: number; titleFirst?: boolean }) {
+function Milestone({ time, title, sub, icon, delay }: { time: string; title: string; sub: string; icon: ReactNode; delay: number }) {
   const [ref, inView] = useInView<HTMLDivElement>(0.45)
   const ease = 'cubic-bezier(0.22, 1, 0.36, 1)'
   const anim = (d: number, from: string) => ({
@@ -315,19 +315,15 @@ function Milestone({ time, title, sub, icon, delay, titleFirst = false }: { time
     opacity: inView ? 1 : 0,
     transform: inView ? 'none' : from,
   })
-  const timeLine = (
-    <p className="text-[1.3rem] font-medium leading-snug text-forest" style={anim(titleFirst ? 140 : 0, 'translateX(-22px)')}>
-      {time}
-    </p>
-  )
   return (
     <div ref={ref} className={`relative grid grid-cols-[1fr_1.75rem_4.75rem] items-center py-8 ${inView ? 'in' : ''}`} style={{ '--d': `${delay + 500}ms` } as React.CSSProperties}>
       <div className="space-y-1 pr-3">
-        {!titleFirst && timeLine}
-        <h3 className="text-[1.3rem] font-bold leading-snug text-forest/90" style={anim(titleFirst ? 0 : 140, 'translateX(-22px)')}>
+        <h3 className="text-[1.3rem] font-bold leading-snug text-forest/90" style={anim(0, 'translateX(-22px)')}>
           {title}
         </h3>
-        {titleFirst && timeLine}
+        <p className="text-[1.3rem] font-medium leading-snug text-forest" style={anim(140, 'translateX(-22px)')}>
+          {time}
+        </p>
         <p className="text-[0.92rem] text-sage" style={anim(280, 'translateX(-22px)')}>
           {sub}
           <span className="block">{VENUE_ADDRESS}</span>
@@ -349,7 +345,7 @@ export function Timeline() {
   const [lineRef, lineIn] = useInView<HTMLDivElement>(0.2)
   const items = [
     { time: '8:00 PM', title: 'Nikah Ceremony', sub: '28 January 2027 · Super Farm', icon: <Icon.Arch className="draw-icon h-16 w-16" /> },
-    { time: 'After Nikah Ceremony', title: 'Dinner', titleFirst: true, sub: '28 January 2027 · Super Farm', icon: <Icon.Cloche className="draw-icon h-16 w-16" /> },
+    { time: 'After Nikah Ceremony', title: 'Dinner', sub: '28 January 2027 · Super Farm', icon: <Icon.Cloche className="draw-icon h-16 w-16" /> },
   ]
   return (
     <Section className="pb-32" aria-label="Wedding events">
