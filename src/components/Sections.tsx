@@ -4,7 +4,7 @@ import ScratchCard from './ScratchCard'
 import RevealConfetti from './RevealConfetti'
 import { BotanicalDivider, BowDivider, DiamondDivider, EmbossBranch, Floral, Icon, LeafPearlDivider, Pearl, Petals, Reveal } from './ornaments'
 
-const MAP_URL = 'https://maps.app.goo.gl/aR1uQKUpP7etPUtn6?g_st=ic'
+const MAP_URL = 'https://www.google.com/maps?daddr=WGW3%2BP6G,+Vanzar,+Gujarat+382210'
 const VENUE_ADDRESS = 'Vanzar, near Sarkhej, Ahmedabad'
 const TARGET = Date.UTC(2027, 0, 28, 14, 30) // 28 Jan 2027, 8:00 PM IST
 const EVENT = {
@@ -84,7 +84,7 @@ export function Hero() {
 
       <Reveal className="mt-12">
         <p className="mx-auto max-w-[20rem] text-[1.15rem] leading-relaxed text-forest/85">
-          In The Name of ALLAH, The Most Beneficent &amp; Merciful With The Blessings of 14 Masoomin (a.s) and his last Hujjat (a.t.f.s)
+          In The Name of ALLAH, The Most Beneficent &amp; Merciful With The Blessings of 14 Masoomin (a.s) and his last Hujjat (a.t.f.s) &amp;
         </p>
         <p className="mt-5 text-[0.8rem] font-semibold uppercase leading-[1.9] tracking-[0.15em] text-forest">
           Mrs. Merunben M. Nayani
@@ -307,7 +307,7 @@ function useInView<T extends HTMLElement>(threshold = 0.3) {
   return [ref, inView] as const
 }
 
-function Milestone({ time, title, sub, icon, delay }: { time: string; title: string; sub: string; icon: ReactNode; delay: number }) {
+function Milestone({ time, title, sub, icon, delay, titleFirst = false }: { time: string; title: string; sub: string; icon: ReactNode; delay: number; titleFirst?: boolean }) {
   const [ref, inView] = useInView<HTMLDivElement>(0.45)
   const ease = 'cubic-bezier(0.22, 1, 0.36, 1)'
   const anim = (d: number, from: string) => ({
@@ -315,16 +315,20 @@ function Milestone({ time, title, sub, icon, delay }: { time: string; title: str
     opacity: inView ? 1 : 0,
     transform: inView ? 'none' : from,
   })
+  const timeLine = (
+    <p className="text-[1.3rem] font-medium leading-snug text-forest" style={anim(titleFirst ? 140 : 0, 'translateX(-22px)')}>
+      {time}
+    </p>
+  )
   return (
     <div ref={ref} className={`relative grid grid-cols-[1fr_1.75rem_4.75rem] items-center py-8 ${inView ? 'in' : ''}`} style={{ '--d': `${delay + 500}ms` } as React.CSSProperties}>
-      <div className="pr-3">
-        <p className={`${time.length > 10 ? 'text-[1.35rem]' : 'text-[1.9rem]'} font-medium leading-tight text-forest`} style={anim(0, 'translateX(-22px)')}>
-          {time}
-        </p>
-        <h3 className="mt-1 text-[1.3rem] font-bold leading-snug text-forest/90" style={anim(140, 'translateX(-22px)')}>
+      <div className="space-y-1 pr-3">
+        {!titleFirst && timeLine}
+        <h3 className="text-[1.3rem] font-bold leading-snug text-forest/90" style={anim(titleFirst ? 0 : 140, 'translateX(-22px)')}>
           {title}
         </h3>
-        <p className="mt-1 text-[0.92rem] text-sage" style={anim(280, 'translateX(-22px)')}>
+        {titleFirst && timeLine}
+        <p className="text-[0.92rem] text-sage" style={anim(280, 'translateX(-22px)')}>
           {sub}
           <span className="block">{VENUE_ADDRESS}</span>
         </p>
@@ -345,7 +349,7 @@ export function Timeline() {
   const [lineRef, lineIn] = useInView<HTMLDivElement>(0.2)
   const items = [
     { time: '8:00 PM', title: 'Nikah Ceremony', sub: '28 January 2027 · Super Farm', icon: <Icon.Arch className="draw-icon h-16 w-16" /> },
-    { time: 'After Nikah Ceremony', title: 'Dinner', sub: '28 January 2027 · Super Farm', icon: <Icon.Cloche className="draw-icon h-16 w-16" /> },
+    { time: 'After Nikah Ceremony', title: 'Dinner', titleFirst: true, sub: '28 January 2027 · Super Farm', icon: <Icon.Cloche className="draw-icon h-16 w-16" /> },
   ]
   return (
     <Section className="pb-32" aria-label="Wedding events">
