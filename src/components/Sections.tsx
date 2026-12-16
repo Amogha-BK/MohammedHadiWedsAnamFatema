@@ -1,21 +1,21 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import pin from '../assets/pin.webp'
 import { BotanicalDivider, BowDivider, DiamondDivider, EmbossBranch, Floral, Icon, LeafPearlDivider, Pearl, Petals, Reveal } from './ornaments'
 
 const MAP_URL = 'https://maps.app.goo.gl/aR1uQKUpP7etPUtn6?g_st=ic'
-const WA_NUMBER = '919429166214'
+const VENUE_ADDRESS = 'Vanzar, near Sarkhej, Ahmedabad'
 const TARGET = Date.UTC(2027, 0, 28, 14, 30) // 28 Jan 2027, 8:00 PM IST
 const EVENT = {
   title: 'Nikah Ceremony & Dinner — Mohammed Hadi & Anam Fatema',
-  location: 'Super Farm, Vanzar near Sarkhej, Ahmedabad',
+  location: `Super Farm, ${VENUE_ADDRESS}`,
   details: 'With hearts full of love and joy, we invite you to celebrate the wedding of Mohammed Hadi & Anam Fatema. Nikah at 8:00 PM, followed by dinner.',
   start: '20270128T143000Z',
   end: '20270128T180000Z',
 }
 
-function Section({ children, className = '', id }: { children: ReactNode; className?: string; id?: string }) {
+function Section({ children, className = '', 'aria-label': ariaLabel }: { children: ReactNode; className?: string; 'aria-label'?: string }) {
   return (
-    <section id={id} className={`relative overflow-hidden px-7 py-20 text-center ${className}`}>
+    <section aria-label={ariaLabel} className={`relative overflow-hidden px-7 py-20 text-center ${className}`}>
       {children}
     </section>
   )
@@ -81,7 +81,10 @@ export function Hero() {
       </Reveal>
 
       <Reveal className="mt-12">
-        <p className="text-[0.8rem] font-semibold uppercase leading-[1.9] tracking-[0.15em] text-forest">
+        <p className="mx-auto max-w-[20rem] text-[1.15rem] leading-relaxed text-forest/85">
+          In The Name of ALLAH, The Most Beneficent &amp; Merciful With The Blessings of 14 Masoomin (a.s) and his last Hujjat (a.t.f.s)
+        </p>
+        <p className="mt-5 text-[0.8rem] font-semibold uppercase leading-[1.9] tracking-[0.15em] text-forest">
           Mrs. Merunben M. Nayani
           <span className="block text-sage">&amp;</span>
           Mr. Haji Masumali B. Nayani
@@ -338,11 +341,12 @@ function Milestone({ time, title, sub, icon, delay }: { time: string; title: str
         <p className={`${time.length > 10 ? 'text-[1.35rem]' : 'text-[1.9rem]'} font-medium leading-tight text-forest`} style={anim(0, 'translateX(-22px)')}>
           {time}
         </p>
-        <p className="mt-1 text-[1.3rem] leading-snug text-forest/90" style={anim(140, 'translateX(-22px)')}>
+        <h3 className="mt-1 text-[1.3rem] font-bold leading-snug text-forest/90" style={anim(140, 'translateX(-22px)')}>
           {title}
-        </p>
+        </h3>
         <p className="mt-1 text-[0.92rem] text-sage" style={anim(280, 'translateX(-22px)')}>
           {sub}
+          <span className="block">{VENUE_ADDRESS}</span>
         </p>
       </div>
       <span className="relative -left-[0.95rem] flex items-center justify-center" style={anim(200, 'scale(0)')}>
@@ -364,13 +368,11 @@ export function Timeline() {
     { time: 'After Nikah Ceremony', title: 'Dinner', sub: '28 January 2027 · Super Farm', icon: <Icon.Cloche className="draw-icon h-16 w-16" /> },
   ]
   return (
-    <Section className="pb-32">
+    <Section className="pb-32" aria-label="Wedding events">
       <EmbossBranch className="pointer-events-none absolute -left-16 -top-14 w-32 rotate-[100deg] opacity-80" flower={false} />
       <EmbossBranch className="pointer-events-none absolute -right-16 -top-14 w-32 -scale-x-100 rotate-[-100deg] opacity-80" flower={false} />
       <Floral corner="br" size={170} className="-bottom-6 -right-8" depth={0.04} />
-      <Title>Order of the evening</Title>
-
-      <div ref={lineRef} className="relative mt-12 text-left">
+      <div ref={lineRef} className="relative text-left">
         <span
           className="absolute bottom-0 left-[calc(100%-6.5rem)] top-0 w-px origin-top bg-gradient-to-b from-transparent via-sage/45 to-transparent"
           style={{ transition: 'transform 1.8s cubic-bezier(0.22, 1, 0.36, 1)', transform: lineIn ? 'scaleY(1)' : 'scaleY(0)' }}
@@ -402,7 +404,7 @@ export function Venue() {
               style={{ WebkitMaskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%)', maskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%)' }}
             />
             <h3 className="mt-3 text-[2.1rem] font-medium leading-tight text-forest">Super Farm</h3>
-            <p className="mt-1 text-[1.12rem] tracking-wide text-forest/80">Vanzar near Sarkhej, Ahmedabad</p>
+            <p className="mt-1 text-[1.12rem] tracking-wide text-forest/80">{VENUE_ADDRESS}</p>
             <a
               href={MAP_URL}
               target="_blank"
@@ -419,33 +421,6 @@ export function Venue() {
       <Reveal className="mt-12">
         <LeafPearlDivider />
         <p className="mt-4 text-[1.35rem] text-forest/90">We can't wait to see you</p>
-      </Reveal>
-    </Section>
-  )
-}
-
-/* 7a. DRESS CODE */
-export function DressCode() {
-  return (
-    <Section className="bg-ivory/60">
-      <Reveal>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mx-auto size-7 text-sage">
-          <path d="M8 3 3 5.5 1.5 10l4 1.5L6 10v11h12V10l.5 1.5 4-1.5L21 5.5 16 3a4 4 0 0 1-8 0Z" />
-        </svg>
-        <h2 className="mt-4 font-script text-[2.75rem] leading-tight text-forest">Dress Code</h2>
-        <LeafPearlDivider className="mt-4" />
-      </Reveal>
-
-      <Reveal className="mt-8">
-        <h3 className="text-[1.5rem] font-semibold text-forest">Women</h3>
-        <div className="mx-auto mt-2 h-px w-10 bg-hairline" aria-hidden />
-        <p className="mt-3 text-[1.2rem] leading-snug text-forest/85">Elegant traditional wear in soft pastels</p>
-      </Reveal>
-
-      <Reveal className="mt-12">
-        <h3 className="text-[1.5rem] font-semibold text-forest">Men</h3>
-        <div className="mx-auto mt-2 h-px w-10 bg-hairline" aria-hidden />
-        <p className="mt-3 text-[1.2rem] leading-snug text-forest/85">Sherwani, kurta or formal wear</p>
       </Reveal>
     </Section>
   )
@@ -488,211 +463,21 @@ export function SpecialNote() {
 
       <Reveal className="mt-8">
         <p className="label-track">With best compliments from</p>
-        <p className="mt-2 text-[1.5rem] font-medium text-forest">Haji Masumali B. Nayani</p>
+        <ul className="mt-2 space-y-1 text-[1.3rem] font-medium text-forest">
+          <li>Haji Masumali B. Nayani</li>
+          <li>Haji Haiderali M. Nayani</li>
+          <li>Mr. Mohammad Raza H. Nayani</li>
+          <li>Mr. Ounali A. Nayani</li>
+        </ul>
       </Reveal>
     </Section>
   )
 }
 
-/* 8. RSVP */
-type Attend = 'accept' | 'decline' | null
-const STORE_KEY = 'rsvp-mohammedhadi-anamfatema'
-
-export function Rsvp() {
-  const [name, setName] = useState('')
-  const [attend, setAttend] = useState<Attend>(null)
-  const [guests, setGuests] = useState(1)
-  const [note, setNote] = useState('')
-  const [errors, setErrors] = useState<{ name?: string; attend?: string }>({})
-  const [sent, setSent] = useState(false)
-  const topRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null')
-      if (saved) {
-        setName(saved.name ?? '')
-        setAttend(saved.attend ?? null)
-        setGuests(saved.guests ?? 1)
-        setNote(saved.note ?? '')
-      }
-    } catch {
-      /* ignore */
-    }
-  }, [])
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    const errs: typeof errors = {}
-    if (name.trim().length < 2) errs.name = 'Please share your full name.'
-    if (!attend) errs.attend = 'Kindly choose whether you can attend.'
-    setErrors(errs)
-    if (Object.keys(errs).length) return
-    localStorage.setItem(STORE_KEY, JSON.stringify({ name: name.trim(), attend, guests, note: note.trim(), at: new Date().toISOString() }))
-    setSent(true)
-    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
-  }
-
-  const waText = [
-    'Assalamu Alaikum!',
-    "RSVP for the wedding of Mohammed Hadi & Anam Fatema (28 January 2027, Super Farm)",
-    '',
-    `Name: ${name.trim()}`,
-    `Attendance: ${attend === 'accept' ? 'Joyfully accept' : 'Regretfully decline'}`,
-    ...(attend === 'accept' ? [`Number of guests: ${guests}`] : []),
-    ...(note.trim() ? [`Message: ${note.trim()}`] : []),
-  ].join('\n')
-  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`
-
-  const inputBase =
-    'w-full rounded-xl border bg-ivory/90 py-3 pl-11 pr-4 text-[1.08rem] text-forest placeholder:text-forest/40 outline-none transition-all duration-300 focus:border-sage focus:bg-ivory focus:shadow-[0_0_0_4px_rgba(111,130,113,0.15)]'
-
+export function RsvpContact() {
   return (
-    <Section id="rsvp" className="pb-28 pt-28">
-      <Floral corner="tl" size={170} className="-left-8 -top-4" depth={0.05} />
-      <Floral corner="br" size={150} className="-bottom-4 -right-8" depth={0.04} />
-      <Title>Will you celebrate with us?</Title>
+    <Section className="py-16">
       <Reveal>
-        <p className="mt-4 text-[1.12rem] italic text-forest/75">Kindly let us know at your earliest convenience</p>
-      </Reveal>
-
-      <Reveal className="mt-9">
-        <div ref={topRef} className="rounded-[24px] border border-hairline bg-card/60 p-1.5 text-left shadow-[0_24px_40px_-30px_rgba(37,66,49,0.5)]">
-          <div className="rounded-[19px] border border-white/70 bg-ivory/50 px-5 py-7">
-            {sent ? (
-              <div className="pop-in text-center" role="status" aria-live="polite">
-                <svg viewBox="0 0 52 52" className="mx-auto h-14 w-14" aria-hidden>
-                  <circle cx="26" cy="26" r="24" fill="none" stroke="#6f8271" strokeOpacity=".35" strokeWidth="1.2" />
-                  <path d="M16 27l7 7 13-15" fill="none" stroke="#6f8271" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="check-draw" />
-                </svg>
-                <p className="mt-4 font-script text-[2.5rem] leading-none text-forest">JazakAllah Khair!</p>
-                <p className="mt-2 text-[1.15rem] text-forest/85">Your reply has been recorded.</p>
-                <p className="mt-1 text-[0.98rem] italic text-sage">
-                  {attend === 'accept' ? `We look forward to welcoming ${guests > 1 ? `your party of ${guests}` : 'you'}, ${name.trim().split(' ')[0]}.` : `You will be dearly missed, ${name.trim().split(' ')[0]}. Thank you for your duas.`}
-                </p>
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-sage px-6 py-3.5 text-[1.08rem] font-medium text-ivory shadow-[0_10px_22px_-10px_rgba(37,66,49,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#62755f]"
-                >
-                  <Icon.WhatsApp className="h-5 w-5" />
-                  Also send via WhatsApp
-                </a>
-                <button type="button" onClick={() => setSent(false)} className="mt-4 text-[0.98rem] text-sage underline decoration-sage/40 underline-offset-4 transition-colors hover:text-forest">
-                  Edit my reply
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={submit} noValidate className="space-y-6">
-                <div>
-                  <label htmlFor="rsvp-name" className="label-track">
-                    Full name
-                  </label>
-                  <div className="relative mt-2">
-                    <Icon.User className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-sage" />
-                    <input
-                      id="rsvp-name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      autoComplete="name"
-                      placeholder="Your full name"
-                      aria-invalid={!!errors.name}
-                      className={`${inputBase} ${errors.name ? 'border-[#b77b6f]' : 'border-sage/35'}`}
-                    />
-                  </div>
-                  {errors.name && <p className="mt-1.5 text-[0.92rem] italic text-[#9a5e52]">{errors.name}</p>}
-                </div>
-
-                <fieldset>
-                  <legend className="label-track">Attendance</legend>
-                  <div className="mt-2 grid gap-2.5">
-                    {(
-                      [
-                        ['accept', 'Joyfully accept'],
-                        ['decline', 'Regretfully decline'],
-                      ] as const
-                    ).map(([val, label]) => {
-                      const on = attend === val
-                      return (
-                        <label
-                          key={val}
-                          className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-[1.1rem] transition-all duration-300 ${
-                            on ? 'border-sage bg-ivory shadow-[0_6px_16px_-10px_rgba(37,66,49,0.5)]' : 'border-sage/30 bg-ivory/60 hover:border-sage/60'
-                          }`}
-                        >
-                          <input type="radio" name="attend" value={val} checked={on} onChange={() => setAttend(val)} className="peer sr-only" />
-                          <span className={`flex h-5 w-5 items-center justify-center rounded-full border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-sage/50 ${on ? 'border-sage' : 'border-sage/50'}`}>
-                            <span className={`h-2.5 w-2.5 rounded-full bg-sage transition-transform duration-300 ease-out ${on ? 'scale-100' : 'scale-0'}`} />
-                          </span>
-                          <span className="text-forest">{label}</span>
-                        </label>
-                      )
-                    })}
-                  </div>
-                  {errors.attend && <p className="mt-1.5 text-[0.92rem] italic text-[#9a5e52]">{errors.attend}</p>}
-                </fieldset>
-
-                <div className={`flex items-center justify-between transition-opacity duration-300 ${attend === 'decline' ? 'opacity-40' : ''}`}>
-                  <span className="label-track" id="guests-label">
-                    Number of guests
-                  </span>
-                  <div className="flex items-center rounded-full border border-sage/40 bg-ivory/80" role="group" aria-labelledby="guests-label">
-                    <button
-                      type="button"
-                      onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                      disabled={attend === 'decline' || guests <= 1}
-                      aria-label="Fewer guests"
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-xl text-sage transition-colors hover:bg-card disabled:opacity-35"
-                    >
-                      −
-                    </button>
-                    <span className="w-8 text-center text-[1.2rem] font-medium tabular-nums text-forest" aria-live="polite">
-                      {guests}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setGuests((g) => Math.min(10, g + 1))}
-                      disabled={attend === 'decline' || guests >= 10}
-                      aria-label="More guests"
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-xl text-sage transition-colors hover:bg-card disabled:opacity-35"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="rsvp-note" className="label-track">
-                    A note or dua for the couple — optional
-                  </label>
-                  <div className="relative mt-2">
-                    <Icon.Heart className="pointer-events-none absolute left-4 top-4 h-[18px] w-[18px] text-sage" />
-                    <textarea
-                      id="rsvp-note"
-                      rows={3}
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
-                      placeholder="May Allah bless your union…"
-                      className={`${inputBase} resize-none border-sage/35`}
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-sage px-6 py-3.5 text-[1.12rem] font-medium tracking-wide text-ivory shadow-[0_10px_22px_-10px_rgba(37,66,49,0.7),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#62755f] active:translate-y-0"
-                >
-                  <Icon.Plane className="h-[18px] w-[18px]" />
-                  Send reply
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </Reveal>
-
-      <Reveal className="mt-10">
         <p className="label-track">RSVP contact</p>
         <p className="mt-2 text-[1.35rem] font-medium text-forest">Haji Abbasali M. Nayani</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2.5">
@@ -710,6 +495,9 @@ export function Rsvp() {
             </a>
           ))}
         </div>
+        <address className="mx-auto mt-5 max-w-[20rem] text-[1.05rem] not-italic leading-relaxed text-forest/85">
+          102/B Dar E Salam Residency, beside Zam Zam Apartments, near Fatehwadi, Ghachi Hall Road, Juhapura, Ahmedabad 380055
+        </address>
       </Reveal>
     </Section>
   )
@@ -722,7 +510,7 @@ export function Footer() {
       <Petals />
       <Reveal>
         <BotanicalDivider />
-        <p className="mx-auto mt-6 max-w-[17rem] font-script text-[2.1rem] leading-[1.2] text-forest">Thank you for your reply — all our love to you</p>
+        <p className="mx-auto mt-6 max-w-[17rem] font-script text-[2.1rem] leading-[1.2] text-forest">With all our love</p>
         <p className="mt-6 text-[0.8rem] tracking-[0.12em] text-sage">
           Made with love by{' '}
           <a href="https://wishnote.co.in" target="_blank" rel="noreferrer" className="underline decoration-sage/30 underline-offset-4 hover:text-forest">
