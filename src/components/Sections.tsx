@@ -155,7 +155,6 @@ export function Parents() {
 
       <Reveal className="mt-10">
         <BotanicalDivider />
-        <p className="mt-5 text-[2rem] font-medium tracking-[0.06em] text-forest">28 January 2027</p>
       </Reveal>
       <Floral corner="bl" size={210} className="-bottom-6 -left-8" depth={0.04} />
       <Floral corner="br" size={120} className="-bottom-4 -right-6 opacity-80" depth={0.02} />
