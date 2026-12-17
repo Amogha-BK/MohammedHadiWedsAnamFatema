@@ -45,7 +45,7 @@ function SectionBreak() {
 /* 2. HERO */
 export function Hero() {
   return (
-    <Section className="pt-36">
+    <Section className="pb-4 pt-36">
       <EmbossBranch className="pointer-events-none absolute -left-6 -top-2 w-44 rotate-[100deg] opacity-95" />
       <Floral corner="tr" size={250} className="-right-8 -top-8" depth={0.05} />
       <Petals />
@@ -116,7 +116,7 @@ export function Hero() {
 /* 3. PARENTS */
 export function Parents() {
   return (
-    <Section className="pb-36">
+    <Section className="pb-36 pt-4">
       <Reveal>
         <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-4">
           <div>
@@ -321,7 +321,7 @@ function Milestone({ time, title, sub, icon, delay }: { time: string; title: str
         <h3 className="text-[1.3rem] font-bold leading-snug text-forest/90" style={anim(0, 'translateX(-22px)')}>
           {title}
         </h3>
-        <p className="text-[1.3rem] font-medium leading-snug text-forest" style={anim(140, 'translateX(-22px)')}>
+        <p className={`text-[1.3rem] leading-snug text-forest ${time === 'After Nikah Ceremony' ? 'font-bold' : 'font-medium'}`} style={anim(140, 'translateX(-22px)')}>
           {time}
         </p>
         <p className="text-[0.92rem] text-sage" style={anim(280, 'translateX(-22px)')}>
